@@ -1,0 +1,26 @@
+# Virtual Environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Build
+build/
+dist/
+
+# PyInstaller
+*.spec
+
+# IDE
+.vscode/
+
+# Downloads
+downloads/
+
+# History
+history/
+
+# OS
+Thumbs.db
+.DS_Store
