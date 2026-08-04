@@ -1,9 +1,9 @@
 import customtkinter as ctk
 from tkinter import filedialog
+from downloader import VideoDownloader
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
-
 
 class VidGalaxyGUI(ctk.CTk):
 
@@ -17,7 +17,38 @@ class VidGalaxyGUI(ctk.CTk):
 
         self.download_path = ""
 
+        self.downloader = VideoDownloader()
+
         self.create_widgets()
+
+    def start_download(self):
+
+        url = self.url_entry.get()
+        quality = self.quality_menu.get()
+        folder = self.download_path
+
+        if not url:
+            self.status.configure(text="Please enter a URL.")
+            return
+
+        if not folder:
+            self.status.configure(text="Please select a download folder.")
+            return
+
+        self.status.configure(text="Downloading...")
+
+        try:
+            self.downloader.download(
+                url,
+                folder,
+                quality
+            )
+
+            self.progress.set(1)
+            self.status.configure(text="Download Completed!")
+
+        except Exception as e:
+            self.status.configure(text=f"Error: {e}")
 
     def browse_folder(self):
         folder = filedialog.askdirectory()
@@ -120,11 +151,12 @@ class VidGalaxyGUI(ctk.CTk):
         # ================= Download Button ================= #
 
         self.download_btn = ctk.CTkButton(
-            self,
-            text="⬇ Download",
-            width=250,
-            height=45
-        )
+    self,
+    text="⬇ Download",
+    width=250,
+    height=45,
+    command=self.start_download
+)
 
         self.download_btn.pack(pady=30)
 
